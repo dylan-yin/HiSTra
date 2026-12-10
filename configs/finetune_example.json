@@ -1,0 +1,45 @@
+{
+  "seed": 20260626,
+  "device": "auto",
+  "output_dir": "checkpoints/histra_finetune",
+  "model": {
+    "history_length": 300,
+    "forecast_horizon": 96,
+    "d_model": 256,
+    "num_heads": 8,
+    "num_layers": 3,
+    "d_ff": 512,
+    "dropout": 0.05,
+    "laplacian_pe_dim": 16,
+    "normalization_epsilon": 1e-05
+  },
+  "data": {
+    "type": "spatiotemporal",
+    "train_path": "data/example/train.pkl",
+    "val_path": "data/example/val.pkl",
+    "batch_size": 4,
+    "window_stride": 1,
+    "fraction": 0.05,
+    "laplacian_pe_dim": 16,
+    "coordinate_graph_k": 8,
+    "num_workers": 4,
+    "pin_memory": true
+  },
+  "optimizer": {
+    "type": "Adam",
+    "lr": 0.0001,
+    "weight_decay": 0.0
+  },
+  "scheduler": {
+    "type": "StepLR",
+    "step_size": 7,
+    "gamma": 0.5
+  },
+  "training": {
+    "epochs": 30,
+    "precision": "tf32",
+    "validate": true,
+    "gradient_clip_norm": 1.0,
+    "log_interval": 100
+  }
+}

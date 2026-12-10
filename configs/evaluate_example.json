@@ -1,0 +1,18 @@
+{
+  "seed": 20260626,
+  "device": "auto",
+  "precision": "tf32",
+  "datasets": {
+    "example": {
+      "type": "spatiotemporal",
+      "data_path": "data/example/test.pkl",
+      "split": "test",
+      "batch_size": 1,
+      "window_stride": 1,
+      "laplacian_pe_dim": 16,
+      "coordinate_graph_k": 8,
+      "num_workers": 4,
+      "pin_memory": true
+    }
+  }
+}
